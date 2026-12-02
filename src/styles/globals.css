@@ -1,0 +1,230 @@
+@import 'tailwindcss';
+
+/*
+ * Casa Salobre. A night-sea base (sections, header, footer) with saturated
+ * Caribbean blocks: mango, lagoon, palm and coral. Coral is kept for booking
+ * actions. Text colours meet WCAG AA on the surfaces they are used on.
+ */
+@theme {
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef5f3;
+  --color-ink: #0b1f2a;
+  --color-ink-muted: #4a5f69;
+  --color-line: #d5e3e2;
+  --color-night: #071a24;
+  --color-night-soft: #0f2a37;
+  --color-night-line: #24414e;
+  --color-foam: #a9c3cc;
+  --color-accent: #c73a1f;
+  --color-accent-ink: #ffffff;
+  --color-coral: #f2593b;
+  --color-coral-soft: #ffe1d8;
+  --color-mango: #ffc542;
+  --color-lagoon: #00706f;
+  --color-palm: #134634;
+  --color-whatsapp: #0f7a6d;
+  --color-danger: #a1172f;
+  --color-danger-surface: #fdecef;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  --animate-drift: drift 7s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-ken-burns: ken-burns 24s ease-in-out infinite;
+  --animate-pin: pin 2.4s var(--ease-spring) infinite;
+  --animate-cue: cue 2s ease-in-out infinite;
+
+  @keyframes drift {
+    0%,
+    100% {
+      translate: 0 0;
+      rotate: var(--tilt, 0deg);
+    }
+    50% {
+      translate: 0 -10px;
+      rotate: calc(var(--tilt, 0deg) * -1);
+    }
+  }
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+  /* Three stacked photos take turns: each is visible for a third of the loop. */
+  @keyframes ken-burns {
+    0% {
+      opacity: 0;
+      scale: 1.12;
+    }
+    6%,
+    33% {
+      opacity: 1;
+    }
+    39%,
+    100% {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+  @keyframes pin {
+    0%,
+    60%,
+    100% {
+      translate: 0 0;
+    }
+    30% {
+      translate: 0 -14px;
+    }
+  }
+  @keyframes cue {
+    0%,
+    100% {
+      translate: 0 0;
+      opacity: 1;
+    }
+    50% {
+      translate: 0 8px;
+      opacity: 0.5;
+    }
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-coral);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings:
+      'SOFT' 100,
+      'WONK' 0;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    text-wrap: balance;
+    /* Long words ("Experiencias") hyphenate on small phones instead of overflowing. */
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  html {
+    scroll-padding-top: 6rem;
+    interpolate-size: allow-keywords;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Scroll reveal (data-reveal). Hidden only once JavaScript can show it again. */
+@layer components {
+  .js [data-reveal] {
+    transition:
+      opacity 0.7s ease,
+      translate 0.9s var(--ease-out-soft),
+      filter 0.9s var(--ease-out-soft),
+      scale 0.9s var(--ease-out-soft);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .js [data-reveal]:not([data-shown]) {
+    opacity: 0;
+    translate: 0 28px;
+    filter: blur(8px);
+  }
+  .js [data-reveal='pop']:not([data-shown]) {
+    translate: 0 0;
+    scale: 0.82;
+    filter: none;
+  }
+  .js [data-reveal='pop'] {
+    transition-timing-function: ease, var(--ease-spring), ease, var(--ease-spring);
+  }
+
+  /* Hero title: each word rises out of a blur, one after another. */
+  .hero-word {
+    display: inline-block;
+    /* A word wider than a small phone breaks instead of overflowing. */
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    animation: word-in 1s var(--ease-out-soft) both;
+    animation-delay: calc(0.15s + var(--i) * 0.09s);
+  }
+  @keyframes word-in {
+    from {
+      opacity: 0;
+      translate: 0 0.45em;
+      filter: blur(10px);
+    }
+  }
+  .hero-pop {
+    animation: pop-in 0.8s var(--ease-spring) both;
+    animation-delay: var(--delay, 0.7s);
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      scale: 0.85;
+      translate: 0 16px;
+    }
+  }
+
+  /* Native accordion that opens smoothly where the browser supports it. */
+  details.faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.45s var(--ease-out-soft),
+      content-visibility 0.45s allow-discrete;
+  }
+  details.faq[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* The visitor's pause button stops every looping animation (WCAG 2.2.2). */
+[data-motion='paused'] .loops,
+[data-motion='paused'] .loops * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .js [data-reveal]:not([data-shown]) {
+    opacity: 1;
+    translate: none;
+    filter: none;
+    scale: none;
+  }
+  /* The slideshow stays on its first photo. */
+  .slide:not(:first-child) {
+    display: none;
+  }
+  .slide:first-child {
+    opacity: 1 !important;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
