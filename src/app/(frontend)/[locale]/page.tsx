@@ -94,7 +94,10 @@ export default async function HomePage({ params }: Props) {
         />
       </Hero>
 
-      <Marquee label={dictionary.home.marquee} items={services.map(({ name }) => name)} />
+      <Marquee
+        label={dictionary.home.marquee}
+        items={services.map(({ name, image }) => ({ name, image }))}
+      />
 
       <About
         hotel={hotel}
