@@ -12,11 +12,20 @@ import { Faq } from '@/components/sections/Faq'
 import { FinalCta } from '@/components/sections/FinalCta'
 import { Hero } from '@/components/sections/Hero'
 import { Marquee } from '@/components/sections/Marquee'
+import { Reviews } from '@/components/sections/Reviews'
 import { Section } from '@/components/sections/Section'
 import { StaySearch } from '@/features/booking/components/StaySearch'
 import { isLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { getFaq, getGallery, getHotel, getPhotoCredits, getRooms, getServices } from '@/lib/content'
+import {
+  getFaq,
+  getGallery,
+  getHotel,
+  getPhotoCredits,
+  getReviews,
+  getRooms,
+  getServices,
+} from '@/lib/content'
 import { getEnv } from '@/lib/env'
 import { formatDistance, formatMoney } from '@/lib/format'
 import { hotelJsonLd, serializeJsonLd } from '@/lib/jsonLd'
@@ -53,7 +62,7 @@ export default async function HomePage({ params }: Props) {
     getGallery(locale),
     getFaq(locale),
   ])
-  const credits = await getPhotoCredits(locale)
+  const [credits, reviews] = await Promise.all([getPhotoCredits(locale), getReviews(locale)])
   const experiences = services.filter(({ kind }) => kind === 'experience')
   const labels = dictionary.experiences
   const to = (path: string) => localizedPath(locale, path)
@@ -144,6 +153,12 @@ export default async function HomePage({ params }: Props) {
           ))}
         </ul>
       </Section>
+
+      <Reviews
+        reviews={reviews}
+        labels={dictionary.home.reviews}
+        background={credits[1]?.image ?? hotel.hero.image}
+      />
 
       <Section
         id="gallery"

@@ -34,7 +34,7 @@ export default async function BookingPage({ params, searchParams }: Props) {
     <>
       <PageHeader title={labels.title} />
       <div className="mx-auto max-w-6xl px-4 pb-16">
-        <div className="-mt-6">
+        <div className="mt-6">
           <StaySearch
             key={key}
             action={localizedPath(locale, 'booking')}

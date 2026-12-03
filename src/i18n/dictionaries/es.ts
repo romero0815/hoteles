@@ -28,6 +28,12 @@ export const es = {
     },
     marquee: 'Experiencias',
     faq: 'Preguntas frecuentes',
+    reviews: {
+      title: 'Lo que cuentan quienes ya vinieron',
+      intro: 'Comentarios sobre las habitaciones, la playa y las experiencias.',
+      example: 'Comentarios de ejemplo: este hotel y sus huéspedes son ficticios.',
+      stars: '{rating} de 5 estrellas',
+    },
     ctaTitle: 'Tu hamaca te está esperando',
     ctaBody:
       'Elige fechas y mira qué habitaciones quedan libres. La reserva es simulada y no se cobra nada.',

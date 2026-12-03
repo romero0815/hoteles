@@ -26,6 +26,12 @@ export const en: Dictionary = {
     stats: { rooms: 'rooms', steps: 'steps to the sea', experiences: 'guided experiences' },
     marquee: 'Experiences',
     faq: 'Frequently asked questions',
+    reviews: {
+      title: 'What past guests say',
+      intro: 'Comments about the rooms, the beach and the experiences.',
+      example: 'Example comments: this hotel and its guests are fictional.',
+      stars: '{rating} out of 5 stars',
+    },
     ctaTitle: 'Your hammock is waiting',
     ctaBody:
       'Choose dates and see which rooms are still free. The booking is simulated and nothing is charged.',

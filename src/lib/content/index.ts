@@ -5,6 +5,7 @@ import { faq } from '@/data/dummy/faq'
 import { gallery } from '@/data/dummy/gallery'
 import { hotel } from '@/data/dummy/hotel'
 import { images } from '@/data/dummy/images'
+import { reviews } from '@/data/dummy/reviews'
 import { rooms } from '@/data/dummy/rooms'
 import { services } from '@/data/dummy/services'
 import type { DummyImage, DummyRoom, LocalizedText } from '@/data/dummy/types'
@@ -108,5 +109,16 @@ export const getPhotoCredits = cache(async (locale: Locale): Promise<PhotoCredit
     ...credit,
     image: { ...images[credit.image], alt: text(credit.place, locale) },
     place: text(credit.place, locale),
+  })),
+)
+
+export type Review = { id: string; author: string; origin: string; rating: number; text: string }
+
+/** Example comments (dummy): never published as structured review data. */
+export const getReviews = cache(async (locale: Locale): Promise<Review[]> =>
+  reviews.map((review) => ({
+    ...review,
+    origin: text(review.origin, locale),
+    text: text(review.text, locale),
   })),
 )

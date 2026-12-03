@@ -117,3 +117,27 @@ test('rooms can be filtered by number of guests', async ({ page }) => {
   await page.getByLabel('Personas').selectOption('4')
   await expect(page.getByRole('main').getByRole('article')).toHaveCount(2)
 })
+
+test('reviews: each comment is read once and is marked as an example', async ({ page }) => {
+  await page.goto('/es')
+  const section = page.getByRole('region', { name: 'Lo que cuentan quienes ya vinieron' })
+  await expect(section.getByRole('figure')).toHaveCount(10)
+  await expect(section.getByText('Comentarios de ejemplo')).toBeVisible()
+  await expect(section.getByRole('figure').filter({ hasText: '4 de 5 estrellas' })).toHaveCount(2)
+})
+
+test.describe('with motion', () => {
+  test.use({ contextOptions: { reducedMotion: 'no-preference' } })
+
+  test('the reviews scroll by themselves and stop with the pause button', async ({ page }) => {
+    await page.goto('/es')
+    const row = page
+      .locator(
+        '#reviews-title ~ * .animate-marquee, section[aria-labelledby=reviews-title] .animate-marquee',
+      )
+      .first()
+    await expect(row).toHaveCSS('animation-play-state', 'running')
+    await page.getByRole('button', { name: 'Pausar animaciones' }).click()
+    await expect(row).toHaveCSS('animation-play-state', 'paused')
+  })
+})
