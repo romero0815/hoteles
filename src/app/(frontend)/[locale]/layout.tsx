@@ -48,7 +48,7 @@ export default async function RootLayout({ children, params }: Props) {
   return (
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: MARK_JS }} />
+        <template dangerouslySetInnerHTML={{ __html: MARK_JS }} />
       </head>
       <body className="flex min-h-dvh flex-col bg-surface font-sans text-ink antialiased">
         <a
